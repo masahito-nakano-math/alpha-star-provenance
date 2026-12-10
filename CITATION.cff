@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Please cite the release or Zenodo record for the exact deposited version."
+title: "Provenance record for the sharp guard-point–perimeter constant"
+type: dataset
+authors:
+  - given-names: Masahito
+    family-names: Nakano
+version: "1.0.0"

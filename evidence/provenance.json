@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "historical_timezone": "Asia/Tokyo",
+  "october": {
+    "historical_date": "2026-10-11",
+    "claim": "OriginalAlpha.alphaStar = ScalarIntegrals.scalarStationaryValue",
+    "certified_open_interval": [
+      "1.061409622286",
+      "1.061409868499"
+    ],
+    "earlier_private_chat_record": {
+      "turn_started_utc": "2026-10-10T18:16:45.523Z",
+      "turn_completed_utc": "2026-10-10T18:17:54.351Z",
+      "attachment": {
+        "historical_filename": "alphaStar_dots_FINAL_original_alpha_equality_1965_FRESH_PASS_20261010.zip",
+        "byte_count": 9933352,
+        "sha256": "b98b68ddeb19f52aef4757199b6f58761c6e312a70dd4a2a6410275371d32c76",
+        "included": false
+      },
+      "observation": "The reply discusses the exact Lean theorem and the original archive. The 2,227 source files covered by the shared manifest were checked against their digests in both archives during preparation of this record."
+    },
+    "later_private_chat_record": {
+      "turn_started_utc": "2026-10-11T08:14:08.556Z",
+      "turn_completed_utc": "2026-10-11T08:14:19.262Z",
+      "observation": "The reply discusses the completed 1,965-module Windows run and the certified enclosure.",
+      "attachments": [
+        {
+          "historical_filename": "alphaStar_dots_REPRODUCIBLE_LINUX_1965_FRESH_PASS_20261010.zip",
+          "byte_count": 17280489,
+          "sha256": "39538773ea6f53eb4d4c5b48d9d487366968d48cca898a83dce034aa0a260072",
+          "included_path": "2026-10-11/frozen-lean.zip"
+        },
+        {
+          "historical_filename": "検証ログ一式.zip",
+          "byte_count": 3802434,
+          "sha256": "1a2be1587be343b298213c6c2c61dba2e6bc47356326bbdc22472f6e681cd681",
+          "included": false
+        }
+      ]
+    },
+    "source_manifest": {
+      "archive_member": "SOURCE_SHA256.json",
+      "source_root": "alphaStar_Work/linux_workspace/work/src/",
+      "entries": 2227,
+      "sha256": "200e48549284f67848b7152158f7dfa9adb1035839cf0d07f00c12b8ad9226e8"
+    },
+    "windows_stdout": {
+      "original_archive_member": "final_axioms/stdout.txt",
+      "included_path": "2026-10-11/windows-final-theorems.txt",
+      "sha256": "af79b55bfd294d8a833e3ff4bd96430fcdd1123fc0fc1214f5477ed994e5e031",
+      "exact_equality_module_pass_utc": "2026-10-11T07:59:03.351560Z",
+      "modules_checked": 1965,
+      "reported_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "november": {
+    "historical_date": "2026-11-28",
+    "commit": "d3a4e25fc9239dfbe093f07ae518c1b1222e84db",
+    "origin_record": "2026-11-28/git-origin.json",
+    "private_chat_record": {
+      "turn_started_utc": "2026-11-28T09:52:45.581Z",
+      "turn_completed_utc": "2026-11-28T09:52:51.547Z",
+      "observation": "The reply explicitly identifies the entire commit SHA and the manuscript path that appear in the origin record."
+    }
+  },
+  "scope": "Hashes of retrieved copies were computed during preparation of this record. The dates rely on retained private records and timestamps. The verifier checks released bytes against the recorded fingerprints. The first public release date is determined by the actual publication event."
+}

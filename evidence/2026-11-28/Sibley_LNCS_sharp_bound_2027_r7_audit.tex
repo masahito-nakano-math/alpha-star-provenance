@@ -1,0 +1,427 @@
+\documentclass[runningheads]{llncs}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,graphicx,url,tikz}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\Per}{\operatorname{per}}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\A}{\mathcal A}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\R}{\mathbb R}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+% Provisional author details and disclosures; author must confirm before submission.
+\newcommand{\AuthorAffiliation}{Independent researcher, Japan}
+\newcommand{\CorrespondingEmail}{author@example.invalid}
+\newcommand{\InterestDeclaration}{[AUTHOR CHECK: Insert the disclosure of interests.]}
+\newcommand{\AIDeclaration}{[AUTHOR CHECK: OpenAI ChatGPT assisted in proof exploration, drafting, translation, numerical-certificate integration, and preparation of the diagrams. Confirm the scope of assistance, any other tools used, and the author's review before submission.]}
+\begin{document}
+\title{Completing Sibley's Dominance Classification: The Sharp Guard-Point--Perimeter Bound}
+\titlerunning{Sibley's Dominance Classification}
+\author{Masahito Nakano\thanks{Corresponding author.}}
+\authorrunning{M. Nakano}
+\institute{\AuthorAffiliation\email{\CorrespondingEmail}}
+\maketitle
+\begin{abstract}
+We determine the sharp coefficient in $G\le\alpha_*P$ for Sibley's guard-point and perimeter measures. A geometric equivalence to a continuous variational problem yields two conservation laws and an explicit two-variable maximum. The normalized continuous maximizer is unique and symmetric; its finite approximations approach the bound, which no finite polygon attains. Integer interval arithmetic certifies thirty decimal places. Known bounds settle the remaining asymptotic comparisons; our contribution is the sharp constant and extremal structure.
+\keywords{Polygon visibility \and Convexity measures \and Sharp inequality \and Variational problem \and Beer index}
+\end{abstract}
+\section{Introduction}
+Of thirty ordered comparisons of six convexity measures, Sibley~\cite{sibley} established twenty-four dominances and three non-dominances. The remaining comparisons are $G$ over $E$, $G$ over $P$, and $\chi$ over $I$ (definitions below). The pointwise guard-point inequalities were also posed at CCCG 2025~\cite{cccg}.
+
+The conjecture $G\le P$ is false~\cite{nakano}. The known bounds $G\le2P$, $G\le E$~\cite{nakano} and $\chi\le180I$~\cite{balko} already settle the three comparisons. Baker~\cite{baker} strengthened the area bound to $G\le E/(2-E)$. We determine the sharp perimeter coefficient and extremal structure through one continuous optimization problem.
+\section{Measures and Main Results}
+Let $F$ be a closed simple polygonal region of positive area, $C=\conv F$, and $K=\{x\in F:[x,y]\subseteq F\text{ for all }y\in F\}$. Write $M_F=\sup\{\abs Q:Q\subseteq F,\ Q\text{ convex}\}$, where $\abs Q$ denotes area. The relevant measures are
+\begin{gather*}
+ G=\frac{\abs K}{\abs F},\quad E=\frac{\abs F}{\abs C},\quad P=\frac{\Per C}{\Per F},\quad I=\frac{M_F}{\abs F},\\
+ \chi=\frac{1}{\abs F^2}\int_F\int_F\mathbf1_{[x,y]\subseteq F}\dd y\dd x.
+\end{gather*}
+A measure $B$ dominates $A$ if a sequence of simple polygons satisfies $B\to1$ and $A\to0$. Sibley's sixth measure, the ratio of visible diagonals to the number of diagonals of a convex polygon with the same number of vertices, occurs only in already settled comparisons.
+\begin{theorem}\label{thm:sharp}
+The least universal coefficient in $G(F)\le\alpha_*P(F)$ is
+\begin{equation}\label{eq:scalar}
+ \alpha_*=\max_{0\le p,r\le1/2}\A(p,r),\qquad \A=(1-p^2)(1+2p\HH),
+\end{equation}
+where
+\[
+ \HH(p,r)=\frac12\int_r^1\frac{v\dd v}{W(v)},\qquad W(v)=v+\sqrt{1+r^2-v^2}-p-r.
+\]
+The scalar maximizer is unique. Every finite simple polygon satisfies $G<\alpha_*P$, and a sequence of finite simple polygons has $G/P\to\alpha_*$. In particular, $\alpha_*=1.061409745392492206021709675068$ to thirty decimal places.
+\end{theorem}
+\begin{theorem}\label{thm:dominance}
+For all simple polygons, $G\le E$~\cite{nakano} and $\chi\le180I$~\cite{balko}. There is an integer-coordinate pentagon with $G>P$. Consequently, none of $G$ over $E$, $G$ over $P$, or $\chi$ over $I$ is a dominance.
+\end{theorem}
+
+\section{An Explicit Perimeter Counterexample}\label{sec:example}
+Consider the counterclockwise pentagon with vertices $(0,-28)$, $(14000,-14)$, $(13000,0)$, $(14000,14)$, $(0,28)$. It is simple, since its right boundary is strictly increasing in height. The normalized vertices are $(0,-2)$, $(1,-1)$, $(13/14,0)$, $(1,1)$, $(0,2)$, mapped to the original coordinates by $(x,y)\mapsto(14000x,14y)$. Its hull has area $3$ and its notch has area $1/14$. The kernel is the intersection of the inward half-planes of its edges~\cite{lee}, hence in normalized coordinates
+\[
+ K=\{(x,y):x\ge0,\ \abs y\le\min(2-x,13-14x)\}.
+\]
+Its upper boundary changes slope at $(11/13,15/13)$ and ends at $(13/14,0)$. Integration gives $\abs K=503/182$, so affine invariance of area ratios yields $G=503/533$. Before the common scaling, the actual polygon is obtained by vertical compression by $\varepsilon=1/1000$. The hull perimeter is at most $2+8\varepsilon$, and the polygon perimeter is at least its horizontal variation $2+2/14$. Thus
+\[
+ \frac GP\ge\frac{503}{533}\frac{2+2/14}{2+8/1000}
+ =\frac{1886250}{1872962}>1.
+\]
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=7cm,y=.53cm]
+\fill[gray!25] (0,-2)--(0,2)--({11/13},{15/13})--({13/14},0)--({11/13},{-15/13})--cycle;
+\draw[thick] (0,-2)--(1,-1)--({13/14},0)--(1,1)--(0,2)--cycle;
+\draw[dashed] (1,-1)--(1,1);
+\draw[densely dotted,thick] ({11/13},{15/13})--({13/14},0)--({11/13},{-15/13});
+\node at (.38,0) {$K$};\node[above right] at (1,0.35) {hull chord};
+\end{tikzpicture}
+\caption{The pentagon and its kernel in normalized coordinates, with unequal axis scales. The dotted lines delimit the kernel near the notch.}\label{fig:pentagon}
+\end{figure}
+\section{Geometric Reduction}\label{sec:geometry}
+\subsection{Directional variation and one-sided fans}
+We first establish an exact reduction; no extremal profile is assumed. For a unit vector $e$, let $V_e(F)=\frac12\sum\abs{e\cdot\Delta v}$, summing over the edges, and let $w_e(F)$ be the projection width. Integration over directions $e=(\cos\theta,\sin\theta)$, $0\le\theta\le\pi$, gives $\Per F=\int_0^\pi V_e(F)\dd\theta$. For the convex hull $C$, $V_e(C)=w_e(F)$, so $\Per F/\Per C$ is a width-weighted average of $V_e(F)/w_e(F)$. Conversely, compressing perpendicular to $e$ by a positive factor tending to zero preserves $G$ and makes the perimeter ratio converge to the directional ratio. Therefore
+\begin{equation}\label{eq:direction}
+ \alpha_*=\sup_{F,e}\frac{\abs K V_e(F)}{\abs F w_e(F)}.
+\end{equation}
+Choose the horizontal direction and normalize the projection to $[0,1]$. Write $V=V_e$, $k=\abs K>0$, $\tau=V(F)/\abs F$. It suffices to treat $\tau k>1$. For a finite union $X$ of convex polygons, write $V(X)=\int n_X(x)\dd x$, where $n_X(x)$ counts the components of its vertical section. For a simple polygon this agrees with directional variation: almost every section meets the boundary twice per component.
+
+Let $[L,R]$ be the projection of $K$. In its interior, vertical sections of $F$ are intervals, by visibility from a point of $K$ on the same vertical line. If $L=0,R=1$ then $V=1$ and $\tau k\le1$. Otherwise choose $c\in[L,R]$ with $\abs{K\cap\{x\le c\}}=ck$: the difference between the two sides is nonpositive at $L$ and nonnegative at $R$. If $L=0$ or $R=1$, choose that endpoint; otherwise $L<c<R$. Denote the portions of $K$ on the two sides by $K_-$ and $K_+$. Form $E_-$ and $E_+$ as unions of the convex hulls of the corresponding kernel portion and each original vertex with $x<L$ or $x>R$, respectively, also including the kernel portion. Every nonzero-width side has positive kernel area, namely $ck$ or $(1-c)k$, and spans its full interval $[0,c]$ or $[c,1]$ because the extreme vertex is included. Discard any zero-width side. Each fan lies in $F$ by kernel visibility; the two unions have disjoint interiors.
+
+Outside the finitely many abscissae of original vertices (and the cut), the sum of their sectional component counts does not decrease; these exceptional abscissae do not affect $V$. For $L<x<R$, a kernel section remains. For $x_0>R$, choose an interior point of each component of $F\cap\{x=x_0\}$ and a center in the interior of $K_+$. Extend the ray from the center through that point until its first subsequent boundary contact. This contact has $x>x_0$; on its edge choose an endpoint with $x>x_0$ (if it is a vertex, take that vertex). Central projection of the intervening edge segment onto $x=x_0$ is continuous and lies in $F$, because every edge point is visible from the center. The projected vertex belongs to the new fan and lies in the same original component. The left side is analogous. Distinct original components cannot be joined within a subset of $F$. Thus
+\[
+ \sum_{\pm}\big(V(E_\pm)-\tau\abs{E_\pm}\big)\ge0.
+\]
+Select a nonnegative side and reflect if necessary. Rescale its horizontal width to one: both $V$ and area scale by the same factor, and the chosen kernel portion has normalized area $k$ by the choice of $c$. We obtain a finite union of fans $F_{\rm fan}$, a common convex kernel portion (again denoted $K$) of projection $[0,R]$ with $R<1$, and right-hand tips, with
+\begin{equation}\label{eq:psi}
+ \Psi=V(F_{\rm fan})-\tau\abs{F_{\rm fan}}\ge0,\qquad \tau k>1.
+\end{equation}
+\subsection{Wall comparison in the original width}
+For a height $z$ on the wall $x=1$, define
+\[
+ a(z)=\max_{(x,y)\in K}\frac{y-z}{1-x},\quad
+ b(z)=\max_{(x,y)\in K}\frac{z-y}{1-x},\quad D_0(z)=a(z)+b(z).
+\]
+These functions are convex and piecewise affine; away from breakpoints, $a'=-1/P_1$ and $b'=1/P_2$, where $P_1,P_2\in[1-R,1]$ are horizontal contact distances from the wall. Thus $P_1$ is nondecreasing and $P_2$ nonincreasing. Since $K$ has positive area, $D_0>0$. The upper and lower support lines through wall heights $s,t$ are
+\[
+ y=s+a(s)(1-x),\qquad y=t-b(t)(1-x).
+\]
+For $s\le t$, their intersection is at $x=1-\delta$, where $N=a(s)+b(t)\ge D_0(s)>0$ and $\delta=(t-s)/N$. Their separation is nonnegative on $K$, so $\delta\le1-R$. Denote the convex hull of $K$ and this intersection by $C_{st}$. Conversely, the upper and lower tangents from any original tip determine such $s,t$.
+
+Let $h_z^+(x),h_z^-(x)$ be the upper and lower boundaries of $\conv(K\cup\{(1,z)\})$. They follow the kernel boundary until the respective contact and then follow the support line. Define $f(s)=\int_0^1 h_s^+(x)\dd x$ and $g(t)=\int_0^1 h_t^-(x)\dd x$. The fan $C_{st}$ has section $[h_t^-(x),h_s^+(x)]$ for $0\le x\le1-\delta$ and is empty beyond. Consequently
+\begin{equation}\label{eq:fanarea}
+ \abs{C_{st}}=f(s)-g(t)+N\delta^2/2,
+ \qquad f'=P_1/2,\quad g'=P_2/2.
+\end{equation}
+Indeed, the reversed triangle beyond the tip has area $N\delta^2/2$. On an interval with fixed contact, the height derivative of its support line is $1-(1-x)/P_i$ for $1-P_i\le x\le1$ and the boundary is unchanged to the left; integrating gives $P_i/2$. In particular both boundaries are nondecreasing in wall height. After deleting contained fans we may order $s_1>\cdots>s_m$ and $t_1>\cdots>t_m$. Their adjacent intersections are $C_{s_{i+1},t_i}$. For each $x$, the upper and lower endpoints are both ordered, so membership in the fans is consecutive in the index. In particular, for $j>1$, $C_j\cap\bigcup_{i<j}C_i=C_j\cap C_{j-1}$, where $C_i=C_{s_i t_i}$. This proves adjacent inclusion--exclusion for area; for section counts the intersection is an interval or empty, so the same identity holds, including when a section is a singleton. With $V(C_{st})=1-\delta$ and $B_\tau(s,t)=\delta+\tau N\delta^2/2$, the area terms telescope to give
+\begin{equation}\label{eq:inclex}
+ \Psi=1-\tau[f(s_1)-g(t_m)]
+ +\sum_{i<m}B_\tau(s_{i+1},t_i)-\sum_i B_\tau(s_i,t_i).
+\end{equation}
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=7.3cm,y=1.30cm]
+\coordinate (A) at (0,.95);\coordinate (B) at (.34,1.05);\coordinate (C) at (.43,.43);\coordinate (D) at (0,.38);
+\fill[gray!24] (A)--(B)--(C)--(D)--cycle;\draw[thick] (A)--(B)--(C)--(D)--cycle;
+\coordinate (T) at (.78,.52);\coordinate (S) at (1,.255);\coordinate (U) at (1,.5765714);
+\fill[gray!15] (T)--(S)--(U)--cycle;
+\draw[thick] (B)--(T)--(C);\draw[dashed] (T)--(S) (T)--(U);
+\fill (B) circle (1pt);\fill (C) circle (1pt);
+\draw[thick] (1,-.28)--(1,1.2);\fill (S) circle (1pt) node[right] {$s$};\fill (U) circle (1pt) node[right] {$t$};
+\fill (T) circle (1pt) node[above left] {tip};\node at (.13,.65) {$K$};\node[right] at (1,1.2) {$x=1$};
+\draw[<->] (.78,-.37)--node[below] {$\delta$} (1,-.37);
+\draw[dotted] (.78,.52)--(.78,-.4);
+\draw[dotted] (.34,1.05)--(.34,1.43);
+\draw[<->] (.34,1.4)--node[above] {$P_1(s)$} (1,1.4);
+\draw[dotted] (.43,.43)--(.43,-.79);
+\draw[<->] (.43,-.76)--node[below] {$P_2(t)$} (1,-.76);
+\draw[dotted] (1,-.28)--(1,-.79);
+\end{tikzpicture}
+\caption{A non-wall fan, its two support contacts, and the reversed triangle (light shading) of area $N\delta^2/2$. The labeled distances are horizontal. Schematic; unequal axis scales.}\label{fig:wall}
+\end{figure}
+There is a wall tip $s_j=t_j=z_j$. Put $A=f-g$ and $I_0=[t_m,s_1]$. Since $B_\tau(z_j,z_j)=0$, pairing terms of~\eqref{eq:inclex} gives
+\begin{align*}
+ \Psi={}&1-\tau A(z_j)\\
+ &+\sum_{i<j}\int_{s_{i+1}}^{s_i}(-\partial_s B_\tau(z,t_i)-\tau f'(z))\dd z\\
+ &+\sum_{i\ge j}^{m-1}\int_{t_{i+1}}^{t_i}(\partial_t B_\tau(s_{i+1},z)-\tau g'(z))\dd z .
+\end{align*}
+The two paths cover $[z_j,s_1]$ and $[t_m,z_j]$, respectively, without overlap except at endpoints. This identity includes all non-wall tips.
+
+For the moving side $i$ at height $z$ and the other side $j'$, both contact distances below are evaluated at $z$. Convexity gives $N^{-1}\le(1-\delta/P_{j'})/D_0(z)$: for the upper path, $b(t)-b(s)\ge(t-s)/P_2(s)$; for the lower path, $a(s)-a(t)\ge(t-s)/P_1(t)$. Also $0\le\delta/P_i,\delta/P_{j'}\le1$. In the direction of increasing gap ($-s$ or $t$), $N'=1/P_i$ and $\delta'=(1-\delta/P_i)/N$. Thus differentiating $B_\tau$ and subtracting $\tau P_i/2$ gives
+\[
+ (1-\delta/P_i)\left[N^{-1}-\tfrac\tau2(P_i-\delta)\right].
+\]
+If $P_*=\max(P_1,P_2)$ and $g_*=D_0^{-1}-\tau P_*/2$, this is at most
+\begin{equation}\label{eq:budget}
+ (g_*)_++\tfrac\tau2(P_*-P_i).
+\end{equation}
+Indeed, insert the convexity bound for $N^{-1}$ and use $P_*/P_{j'}\ge1$. The bracket is at most $(1-\delta/P_{j'})g_*+\tau(P_*-P_i)/2$; multiplying by $1-\delta/P_i$ gives~\eqref{eq:budget}.
+
+Contact distances are understood almost everywhere, using one-sided values at breakpoints. Because $D_0'=1/P_2-1/P_1$ and $A'=(P_1-P_2)/2$, their derivative signs agree and change at most once from negative to positive. Choose a common minimizer $z_0$ on $I_0$, allowing an endpoint or a flat minimum. Before it $P_*=P_2$ is nonincreasing, and after it $P_*=P_1$ is nondecreasing (up to immaterial breakpoint values). Hence $g_*$ is nondecreasing before $z_0$ and nonincreasing after it. The second terms of~\eqref{eq:budget} have integral
+\[
+ \tau\int_{z_j}^{s_1}(-A')_+\dd z+\tau\int_{t_m}^{z_j}(A')_+\dd z
+ =\tau[A(z_j)-A(z_0)].
+\]
+It follows that
+\[
+ 0\le\Psi\le1-\tau A(z_0)+\int_{I_0}(g_*)_+\dd z.
+\]
+Let $[l,u]$ be the closure of the positive-contribution interval. It is nondegenerate, since otherwise $\tau k>1$ contradicts $A(z_0)\ge k$. It contains $z_0$. The wall hull $A_W=\abs{\conv(K\cup(\{1\}\times[l,u]))}$ has upper boundary $h_u^+$ and lower boundary $h_l^-$, so $A_W=f(u)-g(l)$. Subtracting $A(z_0)$ and integrating the derivatives in~\eqref{eq:fanarea} gives $A_W=A(z_0)+\int_l^u P_*\dd z/2$. We have proved
+\begin{equation}\label{eq:wall}
+ \tau A_W\le1+\int_l^u D_0(z)^{-1}\dd z.
+\end{equation}
+All differentiations in this section are on finitely many affine pieces, and the increments telescope across breakpoints.
+\subsection{Equivalence to a continuous problem}\label{sec:continuous}
+Normalize the wall interval in~\eqref{eq:wall} to $[-1,1]$ by an affine change in height. Retain the same notation for the rescaled areas and $\tau$. The products $\tau k,\tau A_W$, directional variation, and the reciprocal-width integral are unchanged (the support width scales by the same factor as height). Set $U=-a'$, $Z=b'$, $D=(a(-1)+b(1))/2$, and $d=1/D$. The intersection of the two inner support lines is at or to the right of the rightmost kernel point, so $d\le1-R$ and
+\[
+ D>1,\qquad 1\le U,Z\le D,\qquad U\text{ nonincreasing},\quad Z\text{ nondecreasing}.
+\]
+Consider the following quantities (integrals without limits in this and the next section are over $[-1,1]$):
+\begin{align}
+ T&=2+D-\tfrac12\int(U+Z),\qquad k_c=T-H,\notag\\
+ H&=\tfrac12\int(U^{-1}+Z^{-1})-d,\notag\\
+ M(t)&=2D-\int_{-1}^t U-\int_t^1 Z,\notag\\
+ Q&=\int M^{-1},\qquad J_c=\frac{k_c}{T}(1+Q).\label{eq:cont}
+\end{align}
+Admissibility means the preceding monotonicity and bound conditions, $T\ge1$, and $k_c>0$.
+
+\paragraph{Saturation without loss.} Enlarge $K$ to $\widehat K$, the intersection of all the wall support half-planes with $0\le x\le1$. The original contacts remain, so support coefficients and $M$ are unchanged. The outer upper and lower lines (wall heights $1$ and $-1$) bound a trapezoid $S$ of area $T=2+(a(1)+b(-1))/2\ge1$ (possibly a triangle). The original wall hull $W_K$ lies in $S$, with $K\subseteq W_K$. On the upper side, any added part $S\setminus W_K$ lies to the left of the contact of the outer upper line, since to its right that line is already the hull boundary. At such $x$ the outer upper line is the lowest of all upper lines: writing $\xi=1-x$, the height derivative $1-\xi U$ is nonpositive for all wall heights because $U$ is nonincreasing. There the added upper interval lies above the original upper kernel boundary, hence above every lower line, and below every upper line. It therefore belongs to $\widehat K$. Reversing heights proves the analogous assertion for the added lower interval. In particular, $S\setminus W_K\subseteq\widehat K$ up to boundaries, disjoint from $K$, so
+\[
+ \frac{\abs{\widehat K}}{T}\ge\frac{k+T-A_W}{T}\ge\frac{k}{A_W},
+ \quad \text{since } (T-A_W)(A_W-k)\ge0.
+\]
+
+\paragraph{Exact envelope area.} At distance $\xi=1-x$ from the wall write the upper and lower lines as $t+\xi a(t)$ and $t-\xi b(t)$. Their derivatives in $t$ are $1-\xi U(t)$ (nondecreasing) and $1-\xi Z(t)$ (nonincreasing). Starting at $t=-1$ for the upper minimum and $t=1$ for the lower maximum, integrate the negative part of each derivative. Thus their separation is
+\[
+ L(\xi)=2(D\xi-1)-\int_{-1}^{1}\big[(U\xi-1)_++(Z\xi-1)_+\big]\dd t.
+\]
+For $\xi<d$ even the inner lines are incompatible. On $[d,1]$, $L$ is concave, with endpoint values $0$ and $2(T-1)$, hence nonnegative. It equals the actual section length of $\widehat K$. For $q\in[1,D]$,
+\[
+ \int_d^1(q\xi-1)_+\dd\xi=(q-2+q^{-1})/2.
+\]
+Integration of $L$ therefore gives $\abs{\widehat K}=2+D+d-\tfrac12\int(U+Z+U^{-1}+Z^{-1})=k_c$. By~\eqref{eq:wall} and saturation, $\tau k\le(k/A_W)(1+Q)\le J_c$.
+
+\paragraph{Finite realization.} Conversely, take any admissible $D,U,Z$ and approximate the rates by interval averages on partitions with mesh tending to zero. Monotonicity, bounds and $T$ are preserved; convergence holds at every continuity point, and in $L^1$ by bounded convergence. Hence $M$ converges uniformly and $k_c$ converges to its positive limit. Inequality~\eqref{eq:nondeg} below (an algebraic consequence of~\eqref{eq:cont}) gives $M\ge2k_c>0$. For step rates, reconstruct $a,b$ with the prescribed derivatives and $a(-1)+b(1)=2D$. All wall half-planes are determined by the finitely many partition nodes. Their intersection is a convex polygon of area $k_c$ by the envelope formula above. Each sampled upper line attains the minimum at some $\xi\in[d,1]$: on an adjacent interval of constant rate $U_i$, choose $\xi=1/U_i$, for which the height derivative vanishes there and is nondecreasing across the partition. The lower maximum follows in the same way from $\xi=1/Z_i$ and a nonincreasing derivative. As $L(\xi)\ge0$ on this interval, every such extremal line really meets the polygon, even if the contact degenerates to a point.
+
+Take the union of the convex fans from this polygon to the sampled wall points. The fans share an interior disk. Their radial functions about its center are positive and continuous, and the radial function of the union is their maximum. Positivity and continuity make the radial boundary a Jordan curve; the finite union of polygons has boundary consisting of finitely many line segments. The union contains the common polygon in its visibility kernel, since every point lies in at least one of the convex fans. Adjacent inclusion--exclusion gives, for $N_i=a(t_i)+b(t_{i+1})$,
+\[
+ \abs F=T-\sum_i\frac{\eta_i^2}{2N_i},\qquad V(F)=1+\sum_i\frac{\eta_i}{N_i}.
+\]
+Indeed, the wall fans have width one, their adjacent intersections have width $1-\eta_i/N_i$, and the area terms in~\eqref{eq:fanarea} telescope to $f(1)-g(-1)=T$ minus the missing triangles (the outer lines are active at $\xi=1$ and hence bound the entire wall hull). On each interval, $N_i-M(t)=\int_{t_i}^t U+\int_t^{t_{i+1}}Z\le D\eta_i$. The area correction is bounded by $\max_i\eta_i/\min M$; the sum for $V$ is a convergent quadrature for $Q$, by uniform convergence and the positive lower bound on $M$. The constructed kernel may be larger than $k_c$, which only strengthens the lower bound. Thus the directional ratios have lower limit at least $J_c$, and~\eqref{eq:direction} gives $\alpha_*\ge J_c$. The admissible constant rates $D=10,U=Z=5$ give $T=2,k_c=17/10,Q=1/5,J_c=51/50>1$. Combining the two directions proves
+\begin{equation}\label{eq:equiv}
+ \boxed{\alpha_*=\sup J_c.}
+\end{equation}
+\section{The Continuous Maximum and Its Conservation Laws}\label{sec:variational}
+\subsection{Existence and exclusion of degeneracies}
+At a cut $t$, let $L_t$ equal $U$ to the left and $Z$ to the right, and let $R_t$ be the complementary rate. Write $z=M(t)/2$, $b=T-1$, $h=z-b$. From~\eqref{eq:cont},
+\[
+ \tfrac12\int L_t=D-z,\qquad \tfrac12\int R_t=1+h\ge1.
+\]
+Jensen's inequality for the reciprocal gives $H\ge(D-z)^{-1}+(1+h)^{-1}-d$. In particular, if $T=1$, then $k_c\le z/(1+z)$. Expanding the definitions also gives
+\[
+ 2k_c=\int\left[(D-L_t)(1-1/(DL_t))-(R_t-1)^2/R_t\right].
+\]
+Since $1\le L_t,R_t\le D$, the first term is at most $(1-d^2)(D-L_t)$ and the subtracted term is nonnegative. Using the two rate integrals above yields
+\begin{equation}\label{eq:nondeg}
+ 2k_c\le(1-d^2)M(t),\qquad 2(T-1)\le M(t)\le2(D-1).
+\end{equation}
+Also $H\ge d$, so $0<k_c<T$. In particular $k_cQ\le1-d^2$ and $J_c\le2$.
+
+As $D\downarrow1$, $k_c\le(1-d^2)(D-1)$ and $k_cQ\le1-d^2$, whence $J_c\to0$. As $T\to\infty$, $J_c\le1+1/(T-1)$ (for $T>1$). For the remaining degeneracies set $\ell=D-1>0$. The function $M$ is $\ell$-Lipschitz and $M(-1)+M(1)=2(D+T-2)$. The maximum of the two affine lower bounds from the endpoints is $T-1+\ell|t-t_*|$, where $t_*=(M(-1)-M(1))/(2\ell)\in[-1,1]$. Hence $M\ge\max(2k_c,\ell|t-t_*|)$. By the geometric-mean bound, integration gives
+\[
+ k_cQ\le\sqrt{\frac{k_c}{2\ell}}\int_{-1}^1|t-t_*|^{-1/2}\dd t
+ \le2\sqrt{2k_c/\ell}.
+\]
+Thus $D\to\infty$ with bounded $T$ implies $\limsup J_c\le1$, and $k_c\downarrow0$ with $D$ bounded away from one implies $J_c\to0$.
+
+The candidate value $51/50$ therefore confines a maximizing sequence to a compact range of $D$ in $(1,\infty)$, bounded $T$ and a positive lower bound on $k_c$. Extract a convergent subsequence of $D$ and, by diagonal extraction on rational points, a subsequence of the two monotone rates converging at continuity points of their monotone limits. The bounds and monotonicity pass to the limit (choose monotone representatives). Bounded convergence gives convergence of the rate integrals and of $k_c,T,H$; the $L^1$ convergence of the rates gives uniform convergence of $M$, and~\eqref{eq:nondeg} keeps it positive. Hence $Q$ converges and the limit is admissible and attains the supremum. If $T=1$, using the Jensen bound at $z=\min M/2>0$ gives $J_c\le[z/(1+z)](1+1/z)=1$. Every maximizing configuration therefore has $T>1$, $k_c>0$, $D>1$.
+\subsection{Constrained variations}
+At a maximum write $p^2=H/T\in(0,1)$ and $\beta=k_c/(1+Q)>0$. The differential of $J_c$ multiplied by $T/(1+Q)$ is $\delta k_c-(1-p^2)\delta T+\beta\delta Q$. For bounded rate variations, differentiation of~\eqref{eq:cont} and interchange of the two integrals in $\delta Q=-\int M^{-2}\delta M$ give
+\begin{align*}
+ \frac{T}{1+Q}\delta J_c&=\Delta\,\delta D+\tfrac12\int (U^{-2}-A_1)\delta U
+                  +\tfrac12\int (Z^{-2}-A_2)\delta Z,\\
+ A_1(t)&=p^2-2\beta\int_t^1 M^{-2},\qquad A_2(t)=p^2-2\beta\int_{-1}^t M^{-2},\\
+ \Delta&=p^2-d^2-2\beta\int M^{-2}.
+\end{align*}
+The same formula holds for bounded difference quotients converging almost everywhere, by dominated convergence since $M$ and the rates are bounded away from zero. Here $A_1$ is strictly increasing, $A_2$ strictly decreasing, and both are at most $p^2<1$.
+
+\paragraph{Fixed upper bound.} Define the target $U^*$ to be $D$ when $A_1\le d^2$, and $1/\sqrt{A_1}$ otherwise. This is an admissible nonincreasing rate in $[1,D]$; the analogous $Z^*$ is nondecreasing. The linear interpolation towards both targets preserves these constraints, and $T>1,k_c>0$ persist for a sufficiently small positive step. Pointwise, $(U^{-2}-A_1)(U^*-U)\ge0$, with strict inequality if $U^*\ne U$: the map $u\mapsto u^{-2}$ is strictly decreasing and the target is its root or the upper endpoint. The same holds for $Z$. The one-sided derivative must be nonpositive at a maximum; hence both products vanish almost everywhere and $U=U^*, Z=Z^*$ almost everywhere.
+
+\paragraph{Moving upper bound.} With $A_1,A_2$ frozen at the maximum, replace $D$ by $D+\varepsilon$ and recompute both clipped targets. This is an admissible two-sided variation for small $|\varepsilon|$: monotonicity is preserved and all strict scalar constraints persist by continuity. The target difference quotients are bounded by one and converge to the indicator of the corresponding active set, except possibly at a single threshold point per rate. The first variation is therefore
+\[
+ \Delta+\tfrac12\int_{\{U=D\}}(d^2-A_1)
+        +\tfrac12\int_{\{Z=D\}}(d^2-A_2)=0.
+\]
+Both $A_i\ge d^2+\Delta$, their common minimum. If $\Delta>0$, the active sets are empty, a contradiction. If $\Delta<0$, their total length $L$ (counting overlap twice) satisfies
+\[
+ L(D-1)\le\int(U+Z-2)=2(D-T)<2(D-1).
+\]
+The left side of the stationarity equation is at most $\Delta(1-L/2)<0$, again impossible. Thus $\Delta=0$, and clipping is inactive in the interior.
+
+\paragraph{Conservation laws.} For the continuous representatives $x=1/U$ and $y=1/Z$, we now have $x^2=A_1$, $y^2=A_2$, including the endpoints. Hence
+\[
+ x(-1)=y(1)=d,\quad x(1)=y(-1)=p,\qquad
+ (x^2)'=2\beta/M^2=-(y^2)'.
+\]
+In particular $0<d<p<1$. The first conservation law is
+\begin{equation}\label{eq:circle}
+ x^2+y^2=d^2+p^2.
+\end{equation}
+Since $M'=1/y-1/x$, differentiation gives $(x+y)'=\beta(1/M)'$, so $x+y-\beta/M=c_0$ is constant. To determine it, scale $D,U,Z$ by a common factor $\lambda$ near one. This is a two-sided admissible variation: the rate ratio to the upper bound is unchanged, the rates are at least $1/p>1$, and the scalar constraints are strict. Then $T\mapsto2+\lambda(T-2)$, $H\mapsto H/\lambda$, $M\mapsto\lambda M$ and $Q\mapsto Q/\lambda$. Stationarity gives $p^2(T-2)+H-\beta Q=0$, i.e., $2p^2(T-1)=\beta Q$. Integrating the constant relation yields $H=c_0+\beta Q/2-d=p^2T$, so $c_0=p^2+d$. The second conservation law is
+\begin{equation}\label{eq:potential}
+ \boxed{M^{-1}=(x+y-p^2-d)/\beta.}
+\end{equation}
+Both laws thus follow from a single maximum without imposing a separate equality profile.
+\section{Scalar Reduction and Uniqueness}\label{sec:scalar}
+Put $r=d/p$, $v=x/p$ and $w=\sqrt{1+r^2-v^2}$. By~\eqref{eq:circle}--\eqref{eq:potential}, $y=pw$, $M=\beta/(pW)$ and $(x^2)'=2\beta/M^2$ give $\dd t=\beta vW^{-2}\dd v$, with $r\le v\le1$. Hence
+\[
+ 2=\beta\int_r^1vW^{-2}\dd v,\quad Q=p\int_r^1vW^{-1}\dd v,
+ \qquad \beta^{-1}=\HH_p,\quad Q=2p\HH.
+\]
+Since $k_c/T=1-p^2$, the continuous maximum has value $\A(p,r)$.
+Since $Z=1/(pw)$ and $\dd w=-v\dd v/w$, the involution $v\mapsto w$ (which preserves $W$) converts $M(-1)=2/d-\int Z=\beta/[p(1-p)]$ into $1/(1-p)=2/(\beta r)-\int W^{-2}\dd v$. Differentiating $\HH$ in $r$ and using the same substitution gives
+\begin{equation}\label{eq:scalar-r}
+ 2\HH_r=\int_r^1(v-r)W^{-2}\dd v-\frac{r}{1-p}.
+\end{equation}
+The endpoint identity makes this zero. Also $2p^2(T-1)=\beta Q$ and $(1-p^2)T=\beta(1+Q)$ eliminate $T$ to give
+\[
+ \A_p/2=(1-p^2)p\HH_p+(1-3p^2)\HH-p=0.
+\]
+Thus the continuous maximum produces a joint stationary point of $\A$ in $(0,1)^2$.
+
+\begin{lemma}\label{lem:unique}
+The function $\A$ has exactly one joint stationary point in $(0,1)^2$. It lies in $(0,1/2)^2$ and is the unique maximizer on $[0,1/2]^2$.
+\end{lemma}
+\begin{proof}
+Write $s_0=v+w-r\ge1$. Polynomial division gives
+\[
+ \A=1+\tfrac12(1-r^2)p-\tfrac12(1+r^2)p^2
+ -\int_r^1 v(s_0-1)\frac{p(1+p)}{s_0-p}\dd v.
+\]
+The fraction is increasing and strictly convex in $p$, its second derivative being $2s_0(s_0+1)/(s_0-p)^3$. Thus $\A_{pp}\le-(1+r^2)$. At $p=0$, $\A_p=2\HH(0,r)>0$ for $r<1$, and at $p=1/2$ the derivative is negative (the integral term is strictly increasing). Each $r<1$ has a unique maximizing $p_*(r)\in(0,1/2)$. At $\A_p=0$, the derivative bound gives $p\le(1-r^2)/(2(1+r^2))$, i.e., $q-1/2\ge r^2/(1+r^2)$ for $q=1-p$.
+At a joint stationary point, \eqref{eq:scalar-r} and $W\ge q\ge1/2$ imply $2rq\le(1-r)^2$, hence $r<1/2$. Differentiating~\eqref{eq:scalar-r} for $r>0$ gives
+\begin{align*}
+ 2\HH_{rr}&=-q^{-1}+\int_r^1[-W^{-2}+2(v-r)(1-r/w)W^{-3}]\dd v,\\
+ 2\HH_{pr}&=2\int_r^1(v-r)W^{-3}\dd v-r/q^2.
+\end{align*}
+Since $q\le W\le\sqrt2-p\le2q$, $0\le1-r/w\le1$ and $v-r\le1-r$, the stationary integral $\int(v-r)W^{-2}=r/q$ gives
+\[
+ -2\HH_{rr}\ge\frac{1}{q(1-r)}-\frac{2r}{q^2},
+ \qquad 0\le2\HH_{pr}\le\frac{r}{q^2}.
+\]
+At stationarity $\A_{rr}=2p(1-p^2)\HH_{rr}$ and $\A_{pr}=2p(1-p^2)\HH_{pr}$. As $q-2r(1-r)=(q-1/2)+(1-2r)^2/2>0$, the bound for $-\A_{rr}$ is positive, so
+\[
+ \det\nabla^2\A\ge\frac{p(1+p)}{q^2}E_0,\quad
+ E_0=(1+r^2)q\left[\frac{q}{1-r}-2r\right]-p(1+p)r^2.
+\]
+Using $q\ge1/2$, $p(1+p)\le3/4$ and $q-1/2\ge r^2/(1+r^2)$ gives
+\begin{align*}
+ 4(1-r)E_0
+ &\ge 2(1+r^2)[q-2r(1-r)]-3(1-r)r^2\\
+ &\ge(1+r^2)(1-2r)^2+(3r-1)r^2>0.
+\end{align*}
+Indeed, for $r\ge1/3$ the terms are nonnegative with the first positive, and otherwise $(1-2r)^2>r^2$. The Hessian is thus negative definite.
+
+By the implicit function theorem, $\Phi(r)=\A(p_*(r),r)$ is $C^2$ on $(0,1)$, and at zeros of $\Phi'=\A_r$ one has $\Phi''=\det\nabla^2\A/\A_{pp}<0$. If there were two stationary points, both would be strict local maxima. The minimum on the interval between them would be attained in its interior, with $\Phi'=0$ and $\Phi''\ge0$, a contradiction.
+
+A maximum on $[0,1/2]^2$ exists by continuity ($W\ge1/2$). It is interior: $p=0$ gives $1$, improved by small positive $p$, and $\A_p<0$ at $p=1/2$. At $r=0$, the right derivative $2\HH_r=\int_0^1vW^{-2}\dd v>0$ follows by dominated convergence in~\eqref{eq:scalar-r}; at $r=1/2$, that formula gives $2\HH_r\le(1-r)^2/(2q^2)-r/q<0$. Hence the maximum is the unique joint stationary point.
+\end{proof}
+By Lemma~\ref{lem:unique}, the continuous maximum produces precisely the scalar maximum in~\eqref{eq:scalar}. The finite realization of Sect.~\ref{sec:continuous} produces a sequence of simple polygons approaching this same value, taking successively finer partitions and then sufficient vertical compression. For nonattainment, suppose a finite polygon has $G/P=\alpha_*>1$. By the width-weighted average in Sect.~\ref{sec:geometry}, some direction has directional ratio $\alpha_*$ (the ratio is continuous in direction). The upper reduction then gives an admissible step-rate pair attaining $J_c=\alpha_*$. But $(x^2)'=2\beta/M^2>0$ at every continuous maximum, so $U=1/x$ is strictly decreasing and cannot agree almost everywhere with a finite step function. This proves the strict inequality in Theorem~\ref{thm:sharp}.
+
+\paragraph{Uniqueness and symmetry of the continuous profile.} The maximizer $(p_*,r_*)$ fixes $d=p_*r_*$, $D=1/d$, and $\beta=1/\HH_p$. The unique inverse of
+\[
+ t=-1+\beta\int_{r_*}^{v}\frac{s\dd s}{W(s)^2}
+\]
+fixes $U(t)=1/(p_*v(t))$ and $Z(t)=1/(p_*\sqrt{1+r_*^2-v(t)^2})$. Thus the normalized continuous maximum is unique up to null sets. The involution $v\mapsto w=\sqrt{1+r_*^2-v^2}$ preserves $W$ and reverses $v\dd v$; since the total integral is $2/\beta$, it sends $t$ to $-t$. Hence $U(t)=Z(-t)$.
+\section{Certified Numerical Enclosure}\label{sec:numeric}
+The numerical step uses only the scalar formula and Lemma~\ref{lem:unique}. With $b=\sqrt{(1+r^2)/2}$ and $B=W(b)$, the earlier involution gives
+\[
+ \HH=\int_r^b\frac{v\dd v}{W},\quad
+ \HH_p=\int_r^b\frac{v\dd v}{W^2},\quad
+ \HH_r=\int_r^b\frac{(v-r)\dd v}{W^2}-\frac{r}{2B}.
+\]
+The last identity follows by pairing the two halves in~\eqref{eq:scalar-r} and integrating $(1-v/w)W^{-2}=-(W^{-1})'$. For an elementary closed form put $a=\sqrt{2(1+r^2)}$, $c_0=p+r$ and $\phi=\arctan((1-r)/(1+r))$. Substituting $v=(a/2)(\cos\theta-\sin\theta)$ and dividing the numerator $a^2\cos^2\theta-(1+r^2)$ by $a\cos\theta-c_0$ gives $\HH=(1-r+c_0\phi+(c_0^2-1-r^2)J_0)/2$, where $u=\tan(\theta/2)$ gives
+\[
+ J_0=\frac{2}{\sqrt{a^2-c_0^2}}\operatorname{artanh}\left(\sqrt{\frac{a+c_0}{a-c_0}}\frac{1-r}{a+1+r}\right).
+\]
+The arguments are in their real domains since $a\cos\phi-c_0=1-p>0$.
+
+Let $c=(p_0,r_0)$ be the exact decimal pair
+\[
+ p_0=0.291137169108758149497661,\quad
+ r_0=0.264004313700821337754422.
+\]
+The accompanying integer interval calculation verifies, throughout the square $\|x-c\|_\infty\le R=10^{-12}$,
+\[
+ \A_{pp}\le-1.55,\quad |\A_{pr}|\le0.102,\quad \A_{rr}\le-0.526.
+\]
+In particular $\nabla^2\A\preceq-m\,\mathrm{Id}$ for $m=1/4$, by $2|ab|\le a^2+b^2$. At $c$, the same calculation bounds the Euclidean gradient norm by $g=2.22\cdot10^{-25}<mR/2$. For any $x$ in the closed Euclidean ball of radius $R$ about $c$, Taylor's theorem along the segment gives
+\[
+ \A(x)\le\A(c)+g\|x-c\|-\tfrac m2\|x-c\|^2.
+\]
+Hence every boundary value is strictly below $\A(c)$; the ball has an interior maximum, which is the unique scalar maximum by Lemma~\ref{lem:unique}. Completing the square gives the certified error bound
+\begin{equation}\label{eq:numerror}
+ 0\le\alpha_*-\A(c)\le g^2/(2m).
+\end{equation}
+
+Integer interval endpoints have denominator $2^{160}$, with outward rounding. Substitute $v=r+(b-r)t$; Hessian integrals (including endpoint derivatives) use interval sums on 128 equal cells of $[0,1]$. At $c$ the three integrals use midpoint Taylor polynomials of degree 15 on 32 equal cells. Interval power-series recurrences bound the order-16 normalized derivative on each cell; for half-length $h$ the integral remainder is at most $2h^{17}/17$ times this bound. With~\eqref{eq:numerror} this gives
+\begin{gather*}
+ 1.06140974539249220602170967506781424\le\alpha_*,\\
+ \alpha_*\le1.06140974539249220602170967506812437.
+\end{gather*}
+The supplementary \texttt{numeric\_certificate.py} uses only the Python standard library. Run \texttt{python3 numeric\_certificate.py} to reproduce \texttt{results.json}, including exact dyadic bounds. The code and results accompany this revision; no root finder or earlier certificate is needed.
+\section{The Exterior-Area and Mutual-Visibility Comparisons}
+\subsection{Exterior area}
+Assume $\abs K>0$ and translate so that $0\in\operatorname{int}K$. Let $h_K(u)=\max_{x\in K}x\cdot u$ be the support function and let $J$ denote clockwise rotation by $\pi/2$. For a counterclockwise polygon $Q$ define $L_K(Q)=\sum_{e\in\partial Q}h_K(Je)$, using oriented edge vectors. If $a$ is the initial vertex of an edge $e$ of $F$, the inward half-plane characterization of $K$ gives $h_K(Je)\le a\cdot Je$. The shoelace formula yields $L_K(F)\le2\abs F$. The hull vertices occur in hull order: along each oriented edge from $a$ to $b$ the polar angle about $0$ increases strictly, since $\det(a,b)>0$ by the strict inward half-plane condition. The boundary winds once around $0$, as does the convex hull. Thus each oriented hull edge is the sum of the edge vectors of its corresponding boundary chain. Subadditivity of $h_K$ yields $L_K(C)\le L_K(F)$.
+
+For convex $C$, the right derivative of $\abs{C+tK}$ at $t=0$ is $L_K(C)$. Indeed, the strip along a side of length $\ell$ with outer unit normal $n$ has first-order area $t\ell h_K(n)$: the support line bounds it from above, and translating the side by $sk$ for $0\le s\le t$, where $k\cdot n=h_K(n)$, supplies the matching lower strip away from its ends. The remaining vertex neighborhoods have area $O(t^2)$, since $C+tK$ lies within distance $t\max_{k\in K}|k|$ of $C$. The planar Brunn--Minkowski inequality $\abs{C+tK}^{1/2}\ge\abs C^{1/2}+t\abs K^{1/2}$, differentiated at $t=0^+$, implies
+\[
+ 2\sqrt{\abs K\abs C}\le L_K(C)\le L_K(F)\le2\abs F.
+\]
+Squaring gives $\abs K\abs C\le\abs F^2$, equivalently $G\le E$. The zero-area kernel case is immediate.
+\subsection{Mutual visibility}
+The convexity ratio of Balko et al.~\cite{balko} is $I(F)$. Their Beer index equals $\chi(F)$ by Fubini: the visible-pair set is closed, being the intersection over $t\in[0,1]$ of inverse images of $F$ under $(x,y)\mapsto(1-t)x+ty$. The bound of Cabello et al.~\cite{cabello} (also~\cite[Theorem 1.2]{balko}), $\chi\le12I(1+\log_2(1/I))$, already excludes dominance. Corollary 1.4 of Balko et al.~\cite{balko} gives $\chi\le180I$ directly for simple polygons. All pairs in a convex subset $Q\subseteq F$ are visible, so $\chi\ge(\abs Q/\abs F)^2$; taking the supremum yields $I^2\le\chi$.
+
+If $E\to0$ or $P\to0$, then $G\to0$ by the uniform bounds; if $I\to0$, then $\chi\to0$. Together with the pentagon in Sect.~\ref{sec:example}, this proves Theorem~\ref{thm:dominance}.
+\section{Conclusion}
+Two conservation laws yield the sharp perimeter constant independently of numerical certification. Its unique symmetric continuous maximizer generates finite extremizing polygons, although equality is impossible for any finite polygon.
+\begin{credits}
+\subsubsection{\ackname}\AIDeclaration
+\subsubsection{\discintname}\InterestDeclaration
+\end{credits}
+\begin{thebibliography}{1}
+\providecommand{\url}[1]{\texttt{#1}}
+\providecommand{\urlprefix}{URL }
+\providecommand{\doi}[1]{https://doi.org/#1}
+
+\bibitem{baker}
+Baker, D.C.: The kernel deficit dominates twice the hull deficit: A sharp
+  strengthening of {Nakano}'s inequality (2026),
+  \url{https://arxiv.org/abs/2608.25057}, arXiv:2608.25057
+
+\bibitem{balko}
+Balko, M., Jel{\'i}nek, V., Valtr, P., Walczak, B.: On the {Beer} index of
+  convexity and its variants. Discrete Comput. Geom.  \textbf{57},  179--214
+  (2017). \doi{10.1007/s00454-016-9821-3}
+
+\bibitem{cabello}
+Cabello, S., Cibulka, J., Kyn{\v{c}}l, J., Saumell, M., Valtr, P.: Peeling
+  potatoes near-optimally in near-linear time. SIAM J. Comput.  \textbf{46}(5),
+   1574--1602 (2017). \doi{10.1137/16M1079695}, preprint: arXiv:1406.1368v3
+
+\bibitem{cccg}
+Open problems from {CCCG} 2025. 37th Canadian Conference on Computational
+  Geometry (2025),
+  \url{https://cccg-wads-2025.eecs.yorku.ca/CCCG_2025_Open_Problems.pdf},
+  problem 2, Sibley's convexity measures, presented by J. O'Rourke
+
+\bibitem{lee}
+Lee, D.T., Preparata, F.P.: An optimal algorithm for finding the kernel of a
+  polygon. J. ACM  \textbf{26}(3),  415--421 (1979).
+  \doi{10.1145/322139.322142}
+
+\bibitem{nakano}
+Nakano, M.: Sibley's guard-point convexity measure: A perimeter counterexample
+  and a dominance bound (2026), \url{https://arxiv.org/abs/2606.05052},
+  arXiv:2606.05052
+
+\bibitem{sibley}
+Sibley, T.Q.: Comparing convexity measures. Math. Mag.  \textbf{98}(3),
+  162--174 (2025). \doi{10.1080/0025570X.2025.2495526}
+
+\end{thebibliography}
+\end{document}

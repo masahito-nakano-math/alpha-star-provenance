@@ -1,0 +1,33 @@
+{
+  "repository_at_retrieval": "houyaji/alpha-star-research",
+  "repository_visibility_at_retrieval": "private",
+  "commit": "d3a4e25fc9239dfbe093f07ae518c1b1222e84db",
+  "historical_date_evidence": "The fixed R7_RESPONSE_ja.md is dated 2026-11-28. A contemporaneous private ChatGPT record references the exact commit and TeX path on the same date.",
+  "files": {
+    "Sibley_LNCS_sharp_bound_2027_r7_audit.tex": {
+      "original_path": "research/revisions/20261110_jcdcg_lncs/r07/Sibley_LNCS_sharp_bound_2027_r7_audit.tex",
+      "git_blob_sha1": "696296c3b918f30377e2e8e5b2cbf006690a1eff",
+      "sha256": "4a3881b73b8c84effa5e01031dbbc3c522f4863901f3194a07879ec739ebc1d8"
+    },
+    "R7_RESPONSE_ja.md": {
+      "original_path": "research/revisions/20261110_jcdcg_lncs/r07/R7_RESPONSE_ja.md",
+      "git_blob_sha1": "1d5ab1d48e47fd8cfc55ed6140eebaa89214ef5b",
+      "sha256": "d7961e0014460abb88fe6f38d6ad8ac1f6f828bdcdd4800e21f5e1004c83dc39"
+    },
+    "numeric_certificate.py": {
+      "original_path": "research/revisions/20261110_jcdcg_lncs/r07/numeric_certificate.py",
+      "git_blob_sha1": "704857e33fabb2f9cf7ab9996cfda160a4e8bf25",
+      "sha256": "f5f7ce6f1933e879ef743d1d6d9665f8a566f2cdd6bbcb6b3ec4c3ba3dffb6ac"
+    },
+    "results.json": {
+      "original_path": "research/revisions/20261110_jcdcg_lncs/r07/results.json",
+      "git_blob_sha1": "db9b2c848b89fa531a951ead2d3bf736102c75cc",
+      "sha256": "a19ac92ebd3552a5e6cbc390fc072f844ebc61e6cdb33a7a0b35ede27faabff8"
+    },
+    "CERTIFICATE.md": {
+      "original_path": "research/revisions/20261110_jcdcg_lncs/r07/CERTIFICATE.md",
+      "git_blob_sha1": "493f9f3c9b3920ef521baac73dee1321b913242c",
+      "sha256": "fb99361fdd3d397105bb1c02c07ed64c11ff8c05eda7112531ae997709596254"
+    }
+  }
+}

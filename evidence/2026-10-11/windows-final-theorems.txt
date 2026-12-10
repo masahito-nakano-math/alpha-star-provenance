@@ -1,0 +1,36 @@
+AlphaWindows.ManuscriptOriginalAlphaFinalEquality.original_alphaStar_LE_scalarStationaryValue :
+  OriginalAlpha.alphaStar ≤ ScalarIntegrals.scalarStationaryValue
+'AlphaWindows.ManuscriptOriginalAlphaFinalEquality.original_alphaStar_LE_scalarStationaryValue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+AlphaWindows.ManuscriptOriginalAlphaFinalEquality.original_alphaStar_EQ_scalarStationaryValue :
+  OriginalAlpha.alphaStar = ScalarIntegrals.scalarStationaryValue
+'AlphaWindows.ManuscriptOriginalAlphaFinalEquality.original_alphaStar_EQ_scalarStationaryValue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+AlphaWindows.ManuscriptOriginalAlphaFinalEquality.EVERY_ORIGINAL_FINITE_SIMPLE_POLYGON_SHARP_UPPER
+  (p : OriginalAlpha.FiniteSimplePolygon) : OriginalAlpha.Phi p ≤ ScalarIntegrals.scalarStationaryValue
+'AlphaWindows.ManuscriptOriginalAlphaFinalEquality.EVERY_ORIGINAL_FINITE_SIMPLE_POLYGON_SHARP_UPPER' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+AlphaWindows.ManuscriptOriginalAlphaFinalEquality.ORIGINAL_POLYGONS_APPROACH_SHARP_VALUE {e : ℝ} (he : 0 < e) :
+  ∃ p, ScalarIntegrals.scalarStationaryValue - e < OriginalAlpha.Phi p
+'AlphaWindows.ManuscriptOriginalAlphaFinalEquality.ORIGINAL_POLYGONS_APPROACH_SHARP_VALUE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+AlphaWindows.ManuscriptOriginalAlphaFinalCertificate.original_alphaStar_EXACT_AND_CERTIFIED :
+  OriginalAlpha.alphaStar = ScalarIntegrals.scalarStationaryValue ∧
+    1061409622286 / 10 ^ 12 < OriginalAlpha.alphaStar ∧ OriginalAlpha.alphaStar < 1061409868499 / 10 ^ 12
+'AlphaWindows.ManuscriptOriginalAlphaFinalCertificate.original_alphaStar_EXACT_AND_CERTIFIED' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+AlphaWindows.ManuscriptOriginalAlphaFinalCertificate.original_alphaStar_SIX_DECIMAL_CELL :
+  10614095 / 10000000 < OriginalAlpha.alphaStar ∧ OriginalAlpha.alphaStar < 10614105 / 10000000
+'AlphaWindows.ManuscriptOriginalAlphaFinalCertificate.original_alphaStar_SIX_DECIMAL_CELL' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+AlphaWindows.ManuscriptOriginalAlphaFinalCertificate.EVERY_ORIGINAL_POLYGON_CERTIFIED_UPPER
+  (p : OriginalAlpha.FiniteSimplePolygon) : OriginalAlpha.Phi p < 1061409868499 / 10 ^ 12
+'AlphaWindows.ManuscriptOriginalAlphaFinalCertificate.EVERY_ORIGINAL_POLYGON_CERTIFIED_UPPER' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
