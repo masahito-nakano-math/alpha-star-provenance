@@ -35,3 +35,7 @@ a transcription of selected fields from private API responses. Access
 to the original private API responses is needed to check the historic
 push dates at the source. See
 [GitHub's repository activity API](https://docs.github.com/en/rest/repos/repos#list-repository-activities).
+
+See the [independent review procedure](INDEPENDENT_REVIEW.md) for
+the repository creation record and the checks a reviewer can witness
+without receiving repository access.
