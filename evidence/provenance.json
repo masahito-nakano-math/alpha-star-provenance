@@ -67,5 +67,6 @@
       "observation": "The reply explicitly identifies the entire commit SHA and the manuscript path that appear in the origin record."
     }
   },
-  "scope": "Hashes of retrieved copies were computed during preparation of this record. The dates rely on retained private records and timestamps. The verifier checks released bytes against the recorded fingerprints. The first public release date is determined by the actual publication event."
+  "hosted_history_record": "github-hosted-history.json",
+  "scope": "Hashes of retrieved copies were computed during preparation of this record. The 11 October date relies on retained private records. GitHub activity and file-object evidence for the 17 October and 28 November private pushes is in the hosted-history record. Public release dates are recorded separately."
 }

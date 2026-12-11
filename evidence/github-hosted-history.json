@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "observed_at_utc": "2026-12-11T04:12:41Z",
+  "original_repository": "houyaji/alpha-star-research",
+  "repository_visibility_at_observation": "private",
+  "source": "Selected fields from GitHub REST repository activity, events, commit and contents responses",
+  "october": {
+    "activity": {
+      "activity_type": "push",
+      "after": "9e4bf2bb5b424b111186e5114595cef551df94fb",
+      "before": "56afc453f4469193ce3d80d9177e23e2a6fbe36e",
+      "id": 46809358775,
+      "node_id": "PSH_kwLOVNNGSM8AAAAK5g4htw",
+      "ref": "refs/heads/main",
+      "timestamp": "2026-10-17T10:36:05Z"
+    },
+    "commit_tree_sha1": "9480a7b70ad314780a05c6ad843e070624aa7f7e",
+    "packed_archive": {
+      "released_path": "2026-10-11/frozen-lean.zip",
+      "byte_count": 17280489,
+      "sha256": "39538773ea6f53eb4d4c5b48d9d487366968d48cca898a83dce034aa0a260072",
+      "parts_in_concatenation_order": [
+        {
+          "source_path": "lean/frozen/parts/alphaStar_dots_REPRODUCIBLE_LINUX_1965_FRESH_PASS_20261010.zip.part001",
+          "byte_count": 4194304,
+          "git_blob_sha1": "78c0d702caa4177f3aa7d3548a40520210a1dc40"
+        },
+        {
+          "source_path": "lean/frozen/parts/alphaStar_dots_REPRODUCIBLE_LINUX_1965_FRESH_PASS_20261010.zip.part002",
+          "byte_count": 4194304,
+          "git_blob_sha1": "b8a26e7a3f3dae62303ed347c8294f4e4e65f0af"
+        },
+        {
+          "source_path": "lean/frozen/parts/alphaStar_dots_REPRODUCIBLE_LINUX_1965_FRESH_PASS_20261010.zip.part003",
+          "byte_count": 4194304,
+          "git_blob_sha1": "313dd35374fed339b9315c8fc88f82ec7f35e35b"
+        },
+        {
+          "source_path": "lean/frozen/parts/alphaStar_dots_REPRODUCIBLE_LINUX_1965_FRESH_PASS_20261010.zip.part004",
+          "byte_count": 4194304,
+          "git_blob_sha1": "ea15fa308c44db56d36508d96ae0291446d9bb63"
+        },
+        {
+          "source_path": "lean/frozen/parts/alphaStar_dots_REPRODUCIBLE_LINUX_1965_FRESH_PASS_20261010.zip.part005",
+          "byte_count": 503273,
+          "git_blob_sha1": "328cf575efe59bcc72b6824e0280a095f8ec157d"
+        }
+      ]
+    },
+    "retained_windows_log": {
+      "source_path": "lean/frozen/検証ログ一式.zip",
+      "byte_count": 3802434,
+      "git_blob_sha1": "364b61330d731d6e25ebaf211452b05ca566308a",
+      "sha256": "1a2be1587be343b298213c6c2c61dba2e6bc47356326bbdc22472f6e681cd681",
+      "included_in_public_archive": false
+    }
+  },
+  "november": {
+    "activity": {
+      "activity_type": "push",
+      "after": "d3a4e25fc9239dfbe093f07ae518c1b1222e84db",
+      "before": "3ee5b95720b137bd7937c5d2e1848e3b4bc364b3",
+      "id": 52222308995,
+      "node_id": "PSH_kwLOVNNGSM8AAAAMKLEygw",
+      "ref": "refs/heads/research/normal-observation-20261127",
+      "timestamp": "2026-11-28T08:54:58Z"
+    },
+    "following_activity": {
+      "activity_type": "push",
+      "after": "17e1076aaac92b4c649316cf947e9ecf61820d56",
+      "before": "d3a4e25fc9239dfbe093f07ae518c1b1222e84db",
+      "id": 52223336509,
+      "node_id": "PSH_kwLOVNNGSM8AAAAMKMDgPQ",
+      "ref": "refs/heads/research/normal-observation-20261127",
+      "timestamp": "2026-11-28T09:08:41Z"
+    },
+    "events_api": [
+      {
+        "before": "3ee5b95720b137bd7937c5d2e1848e3b4bc364b3",
+        "created_at": "2026-11-28T08:54:58Z",
+        "head": "d3a4e25fc9239dfbe093f07ae518c1b1222e84db",
+        "id": "28544606144",
+        "public": false,
+        "push_id": 52222308995,
+        "ref": "refs/heads/research/normal-observation-20261127",
+        "type": "PushEvent"
+      },
+      {
+        "before": "d3a4e25fc9239dfbe093f07ae518c1b1222e84db",
+        "created_at": "2026-11-28T09:08:41Z",
+        "head": "17e1076aaac92b4c649316cf947e9ecf61820d56",
+        "id": "28736367892",
+        "public": false,
+        "push_id": 52223336509,
+        "ref": "refs/heads/research/normal-observation-20261127",
+        "type": "PushEvent"
+      }
+    ],
+    "commit_tree_sha1": "46e78612ae1e6bcb33cd18b8dc64588d0375d718",
+    "archived_files_manifest": "2026-11-28/git-origin.json"
+  },
+  "public_releases": {
+    "zermeno_unrestricted": {
+      "url": "https://github.com/Gus1403/math-results/releases/tag/nakano-v1.0.0",
+      "published_at_utc": "2026-12-01T15:40:19Z"
+    },
+    "nakano_provenance_v1": {
+      "url": "https://github.com/masahito-nakano-math/alpha-star-provenance/releases/tag/v1.0.0",
+      "published_at_utc": "2026-12-10T15:32:15Z",
+      "commit": "b292c48ad0594894faf706c3fb81844537c040ca",
+      "asset_sha256": "16ed85ff33a9b98b7e8a40e01ac7b52d5246433c618de39c2b954a816a79354a"
+    }
+  }
+}

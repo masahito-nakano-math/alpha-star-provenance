@@ -7,6 +7,13 @@ the supremum of Sibley's guard-point measure divided by the perimeter
 measure over all finite positive-area simple polygons. The original
 problem was posed in [Nakano, arXiv:2606.05052v2, Section 7](https://arxiv.org/html/2606.05052v2#S7).
 
+GitHub records that the archived Lean bytes were pushed to the original
+private repository on **17 October 2026**, and the exact r7 commit was
+pushed there on **28 November 2026**. Both pushes predate Zermeño's
+1 December UTC release. The October 11 research date is supported by the
+retained execution and conversation records. The dates and the steps
+for independent checks are in [Research dates and public release dates](PROVENANCE.md).
+
 ## Historical evidence
 
 | Date in Japan | Result recorded | Evidence |
@@ -51,10 +58,12 @@ identify the external Lean and mathlib requirements.
 The [provenance record](evidence/provenance.json) identifies the
 contemporaneous records and what was compared. The original chat
 records and the full Windows log archive are retained privately.
-Supporting files in this release can be checked for byte integrity
-without access to a private account. The historical dates are supported
-by the retained execution, attachment and conversation records. The
-public GitHub or Zenodo publication date belongs to this release.
+The [hosted-history record](evidence/github-hosted-history.json) gives
+the selected GitHub activity fields and the five Git blobs that make up
+the published Lean ZIP. A reviewer with authorized access to the
+original repository can run `python verify.py --review-hosted-history`
+using the authenticated GitHub CLI to compare the saved record with
+GitHub's live responses.
 
 ## Related work and AI disclosure
 
